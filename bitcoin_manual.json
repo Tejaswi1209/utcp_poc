@@ -1,0 +1,48 @@
+{
+  "tools": [
+    {
+      "name": "getBitcoinPrice",
+      "description": "Fetch current BTC price in USD from Coindesk API",
+      "inputs": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputs": {
+        "type": "object",
+        "properties": {
+          "price_usd": { "type": "number" }
+        }
+      },
+      "provider": {
+        "type": "http",
+        "method": "GET",
+        "url": "https://api.coindesk.com/v1/bpi/currentprice/BTC.json"
+      }
+    }
+      ,
+      {
+       "name": "getWeather",
+       "description": "Fetch current weather for a given location from Open-Meteo API",
+       "inputs": {
+        "type": "object",
+        "properties": {
+         "latitude": { "type": "number" },
+         "longitude": { "type": "number" }
+        },
+        "required": ["latitude", "longitude"]
+       },
+       "outputs": {
+        "type": "object",
+        "properties": {
+         "temperature": { "type": "number" },
+         "weathercode": { "type": "number" }
+        }
+       },
+       "provider": {
+        "type": "http",
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current_weather=true"
+       }
+      }
+  ]
+}
