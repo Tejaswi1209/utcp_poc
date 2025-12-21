@@ -1,7 +1,7 @@
 import json
 import requests
 
-def load_manual(path="bitcoin_manual.json"):
+def load_manual(path="utcp_manual.json"):
     with open(path) as f:
         return json.load(f)
 
@@ -17,8 +17,13 @@ def call_tool(tool, inputs=None):
     if inputs:
         for k, v in inputs.items():
             url = url.replace(f"{{{k}}}", str(v))
-    response = requests.get(url)
-    return response.json()
+    try:
+        response = requests.get(url)
+        response.raise_for_status()  # Raise an exception for bad status codes
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        print(f"[UTCP] Error calling tool: {e}")
+        return None
 
 def main():
     manual = load_manual()
@@ -48,9 +53,12 @@ def main():
 
     data = call_tool(tool, inputs)
 
+    if data is None:
+        return
+
     # Output formatting for known tools
     if tool["name"] == "getBitcoinPrice":
-        price = data["bpi"]["USD"]["rate_float"]
+        price = data["bitcoin"]["usd"]
         print(f"[UTCP] Current Bitcoin Price: ${price:.2f}")
     elif tool["name"] == "getWeather":
         weather = data.get("current_weather", {})
@@ -61,5 +69,4 @@ def main():
         print("[UTCP] Tool output:", data)
 
 if __name__ == "__main__":
-    main()
- 
+    main() 
