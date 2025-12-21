@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "getBitcoinPrice",
-      "description": "Fetch current BTC price in USD from Coindesk API",
+      "description": "Fetch current BTC price in USD from CoinGecko API",
       "inputs": {
         "type": "object",
         "properties": {}
@@ -16,7 +16,7 @@
       "provider": {
         "type": "http",
         "method": "GET",
-        "url": "https://api.coindesk.com/v1/bpi/currentprice/BTC.json"
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
       }
     }
       ,
